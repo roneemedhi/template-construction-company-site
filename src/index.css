@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    /* Smooth scrolling for anchor navigation */
+    scroll-behavior: smooth;
+    /* Offset anchor targets so the sticky header never covers them */
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-dove text-ink font-body leading-body;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading leading-heading uppercase tracking-tight;
+  }
+
+  /* Visible focus state for keyboard users across the whole site */
+  :focus-visible {
+    @apply outline-none ring-2 ring-cobalt ring-offset-2 ring-offset-dove;
+  }
+}
