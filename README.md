@@ -2,9 +2,13 @@
 
 Reusable React and Tailwind website template for construction and building contractors.
 
+🚀 **Live Interactive Demo: [Launch App](https://constructiontemplate.productbyronee.me)**
+
 🌐 **Full Executive Portfolio:** [productbyronee.me](https://productbyronee.me)
 
 ## Overview
+
+Construction firms lose enquiries when services, project proof and contact routes are scattered. This template brings them into one clear site a visitor can act on.
 
 Reusable React and Tailwind website template for construction and building contractors.
 
@@ -20,7 +24,7 @@ Construction and building contractors that need a company website starting point
 
 ## Status and notes
 
-This is a reusable template to clone and customise. There is no separate live demo of this template, so no demo link is claimed here.
+This is a reusable template to clone and customise. A live demo is available at [constructiontemplate.productbyronee.me](https://constructiontemplate.productbyronee.me).
 
 ## Tech Stack
 
