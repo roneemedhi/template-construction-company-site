@@ -16,9 +16,9 @@ export default function Hero() {
         aria-hidden="true"
       />
 
-      <div className="relative mx-auto w-full max-w-7xl px-4 py-32 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
-          <h1 className="text-5xl font-bold text-white sm:text-6xl lg:text-7xl">
+      <div className="relative mx-auto w-full max-w-7xl px-4 py-28 sm:px-6 sm:py-32 lg:px-8">
+        <div className="max-w-2xl rounded-sm bg-black/90 p-6 sm:p-10">
+          <h1 className="break-words text-4xl font-bold text-white min-[400px]:text-5xl sm:text-6xl lg:text-7xl">
             {hero.headline}
           </h1>
           <p className="mt-6 max-w-xl font-body text-lg text-white/90 sm:text-xl">
@@ -27,13 +27,13 @@ export default function Hero() {
           <div className="mt-10 flex flex-col gap-4 sm:flex-row">
             <a
               href="#contact"
-              className="rounded-sm bg-white px-8 py-3 text-center font-heading text-base uppercase tracking-wide text-cobalt transition-colors hover:bg-dove"
+              className="inline-flex min-h-[48px] items-center justify-center rounded-sm bg-white px-8 text-center font-heading text-base uppercase tracking-wide text-cobalt transition-colors hover:bg-dove"
             >
               Get a Quote
             </a>
             <a
               href="#projects"
-              className="rounded-sm border-2 border-white px-8 py-3 text-center font-heading text-base uppercase tracking-wide text-white transition-colors hover:bg-white hover:text-cobalt"
+              className="inline-flex min-h-[48px] items-center justify-center rounded-sm border-2 border-white px-8 text-center font-heading text-base uppercase tracking-wide text-white transition-colors hover:bg-white hover:text-cobalt"
             >
               View Projects
             </a>

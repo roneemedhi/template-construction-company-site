@@ -12,6 +12,7 @@
 
   body {
     @apply bg-dove text-ink font-body leading-body;
+    overflow-x: clip;
   }
 
   h1,
@@ -25,4 +26,40 @@
   :focus-visible {
     @apply outline-none ring-2 ring-cobalt ring-offset-2 ring-offset-dove;
   }
+}
+
+/* Dark theme. theme.js sets data-theme before paint; the toggle in the
+   header flips it and saves the choice. Colours below keep every text
+   pairing at WCAG AA (4.5:1 body text, 3:1 large text) on its surface. */
+[data-theme='dark'] body { background-color: #0e1626; color: #f1f5f9; }
+[data-theme='dark'] .bg-dove { background-color: #1e2a3f; }
+[data-theme='dark'] .bg-white { background-color: #1b2638; }
+[data-theme='dark'] .bg-cobalt { background-color: #16407f; }
+[data-theme='dark'] .bg-cobalt-dark { background-color: #122f63; }
+[data-theme='dark'] .bg-cobalt\/90 { background-color: rgb(22 64 127 / 0.94); }
+[data-theme='dark'] .text-ink { color: #f8fafc; }
+[data-theme='dark'] .text-ink\/70,
+[data-theme='dark'] .text-ink\/75,
+[data-theme='dark'] .text-ink\/80 { color: #cbd5e1; }
+[data-theme='dark'] .text-cobalt { color: #93c5fd; }
+[data-theme='dark'] .text-red-600 { color: #fca5a5; }
+[data-theme='dark'] .border-ink\/10,
+[data-theme='dark'] .border-ink\/15 { border-color: rgb(203 213 225 / 0.35); }
+[data-theme='dark'] .bg-dove\/40 { background-color: #0f1a2c; }
+[data-theme='dark'] :focus-visible { --tw-ring-color: #93c5fd; --tw-ring-offset-color: #0e1626; }
+/* Light buttons that sit on the cobalt header / hero photo stay light,
+   with dark cobalt text, in both themes. */
+[data-theme='dark'] header a.bg-white,
+[data-theme='dark'] #top a.bg-white { background-color: #ffffff; color: #10316b; }
+[data-theme='dark'] header a.bg-white:hover,
+[data-theme='dark'] #top a.bg-white:hover,
+[data-theme='dark'] #top a.hover\:bg-white:hover { background-color: #d8d5cf; color: #10316b; }
+[data-theme='dark'] [role='dialog'] button.bg-white\/90 { background-color: rgb(255 255 255 / 0.92); color: #1c1c1e; }
+[data-theme='dark'] a.hover\:text-cobalt:hover { color: #bfdbfe; }
+[data-theme='dark'] input,
+[data-theme='dark'] select,
+[data-theme='dark'] textarea { color-scheme: dark; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
 }

@@ -28,7 +28,7 @@ export default function Testimonials() {
                 <div className="font-heading text-lg font-bold uppercase tracking-tight text-ink">
                   {t.name}
                 </div>
-                <div className="font-body text-sm text-ink/60">
+                <div className="font-body text-sm text-ink/75">
                   {t.projectType} · {t.town}
                 </div>
               </figcaption>

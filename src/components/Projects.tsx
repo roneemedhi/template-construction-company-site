@@ -55,7 +55,7 @@ export default function Projects() {
                   {project.type}
                 </p>
                 <h3 className="mt-2 text-2xl font-bold text-ink">{project.title}</h3>
-                <p className="mt-2 flex items-center gap-1 font-body text-sm text-ink/60">
+                <p className="mt-2 flex items-center gap-1 font-body text-sm text-ink/75">
                   <MapPin size={14} aria-hidden="true" />
                   {project.location}
                 </p>
@@ -82,7 +82,7 @@ export default function Projects() {
               type="button"
               onClick={() => setActive(null)}
               aria-label="Close"
-              className="absolute right-3 top-3 inline-flex h-10 w-10 items-center justify-center rounded-sm bg-white/90 text-ink shadow hover:bg-white"
+              className="absolute right-3 top-3 inline-flex h-12 w-12 items-center justify-center rounded-sm bg-white/90 text-ink shadow hover:bg-white"
             >
               <X size={22} />
             </button>
@@ -91,7 +91,7 @@ export default function Projects() {
               alt={active.title}
               className="aspect-video w-full object-cover"
             />
-            <div className="p-8">
+            <div className="p-6 sm:p-8">
               <p className="font-heading text-xs uppercase tracking-widest text-cobalt">
                 {active.type} · {active.location}
               </p>

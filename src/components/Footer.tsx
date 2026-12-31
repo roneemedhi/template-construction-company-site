@@ -17,12 +17,12 @@ export default function Footer() {
           </div>
 
           <nav className="md:justify-self-end" aria-label="Footer">
-            <ul className="space-y-3">
+            <ul>
               {navLinks.map((link) => (
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="font-heading uppercase tracking-wide text-white/80 transition-colors hover:text-white"
+                    className="inline-flex min-h-[44px] items-center font-heading uppercase tracking-wide text-white/80 transition-colors hover:text-white"
                   >
                     {link.label}
                   </a>
