@@ -85,12 +85,12 @@ export default function Contact() {
           {/* Left: company contact details */}
           <div className="space-y-6">
             <ContactDetail icon={Phone} label="Phone">
-              <a href={`tel:${company.phone}`} className="hover:text-cobalt">
+              <a href={`tel:${company.phone}`} className="inline-flex min-h-[44px] items-center break-all hover:text-cobalt">
                 {company.phone}
               </a>
             </ContactDetail>
             <ContactDetail icon={Mail} label="Email">
-              <a href={`mailto:${company.email}`} className="hover:text-cobalt">
+              <a href={`mailto:${company.email}`} className="inline-flex min-h-[44px] items-center break-all hover:text-cobalt">
                 {company.email}
               </a>
             </ContactDetail>
@@ -103,7 +103,7 @@ export default function Contact() {
           </div>
 
           {/* Right: the form, or the success state once submitted */}
-          <div className="rounded-sm bg-white p-8 shadow-sm">
+          <div className="min-w-0 rounded-sm bg-white p-6 shadow-sm sm:p-8">
             {submitted ? (
               <div className="flex h-full flex-col items-center justify-center text-center">
                 <CheckCircle2 size={56} className="text-cobalt" aria-hidden="true" />
@@ -116,7 +116,7 @@ export default function Contact() {
                 <button
                   type="button"
                   onClick={() => setSubmitted(false)}
-                  className="mt-6 rounded-sm bg-cobalt px-6 py-2 font-heading text-sm uppercase tracking-wide text-white hover:bg-cobalt-dark"
+                  className="mt-6 inline-flex min-h-[44px] items-center rounded-sm bg-cobalt px-6 font-heading text-sm uppercase tracking-wide text-white hover:bg-cobalt-dark"
                 >
                   Send another message
                 </button>
@@ -127,6 +127,10 @@ export default function Contact() {
                   <input
                     id="name"
                     type="text"
+                    autoComplete="name"
+                    maxLength={100}
+                    aria-invalid={!!errors.name}
+                    aria-describedby={errors.name ? 'name-error' : undefined}
                     value={values.name}
                     onChange={update('name')}
                     className={inputClass(!!errors.name)}
@@ -137,6 +141,10 @@ export default function Contact() {
                   <input
                     id="email"
                     type="email"
+                    autoComplete="email"
+                    maxLength={254}
+                    aria-invalid={!!errors.email}
+                    aria-describedby={errors.email ? 'email-error' : undefined}
                     value={values.email}
                     onChange={update('email')}
                     className={inputClass(!!errors.email)}
@@ -147,6 +155,8 @@ export default function Contact() {
                   <input
                     id="phone"
                     type="tel"
+                    autoComplete="tel"
+                    maxLength={30}
                     value={values.phone}
                     onChange={update('phone')}
                     className={inputClass(false)}
@@ -156,6 +166,8 @@ export default function Contact() {
                 <Field id="projectType" label="Project type" error={errors.projectType}>
                   <select
                     id="projectType"
+                    aria-invalid={!!errors.projectType}
+                    aria-describedby={errors.projectType ? 'projectType-error' : undefined}
                     value={values.projectType}
                     onChange={update('projectType')}
                     className={inputClass(!!errors.projectType)}
@@ -173,6 +185,9 @@ export default function Contact() {
                   <textarea
                     id="message"
                     rows={4}
+                    maxLength={2000}
+                    aria-invalid={!!errors.message}
+                    aria-describedby={errors.message ? 'message-error' : undefined}
                     value={values.message}
                     onChange={update('message')}
                     className={inputClass(!!errors.message)}
@@ -181,7 +196,7 @@ export default function Contact() {
 
                 <button
                   type="submit"
-                  className="w-full rounded-sm bg-cobalt px-6 py-3 font-heading text-base uppercase tracking-wide text-white transition-colors hover:bg-cobalt-dark"
+                  className="flex min-h-[48px] w-full items-center justify-center rounded-sm bg-cobalt px-6 font-heading text-base uppercase tracking-wide text-white transition-colors hover:bg-cobalt-dark"
                 >
                   Send Request
                 </button>
@@ -196,7 +211,7 @@ export default function Contact() {
 
 // Shared input styling; adds a red ring when the field has an error.
 function inputClass(hasError: boolean) {
-  return `w-full rounded-sm border bg-dove/40 px-4 py-3 font-body text-ink outline-none transition-colors focus:border-cobalt ${
+  return `min-h-[48px] w-full min-w-0 rounded-sm border bg-dove/40 px-4 py-3 font-body text-ink outline-none transition-colors focus:border-cobalt ${
     hasError ? 'border-red-500' : 'border-ink/15'
   }`;
 }
@@ -223,7 +238,7 @@ function Field({
       </label>
       {children}
       {error && (
-        <p className="mt-1 font-body text-sm text-red-600" role="alert">
+        <p id={`${id}-error`} className="mt-1 font-body text-sm text-red-600" role="alert">
           {error}
         </p>
       )}
@@ -247,10 +262,10 @@ function ContactDetail({
         <Icon size={22} aria-hidden="true" />
       </span>
       <div>
-        <div className="font-heading text-sm uppercase tracking-wide text-ink/60">
+        <div className="font-heading text-sm uppercase tracking-wide text-ink/75">
           {label}
         </div>
-        <div className="font-body text-lg text-ink">{children}</div>
+        <div className="min-w-0 break-words font-body text-base text-ink sm:text-lg">{children}</div>
       </div>
     </div>
   );
